@@ -51,17 +51,27 @@ As funcoes de traducao aceitam instancias matematicamente equivalentes mesmo com
 
 ## Como executar
 
-Na raiz do projeto:
+Na raiz do projeto, use o comando que aponta para Python 3.10 ou superior. Em macOS/Linux, normalmente e `python3`; em algumas instalacoes, o mesmo executavel se chama `python`. No Windows, costuma ser `py -3`. Confira a versao antes:
+
+```sh
+python3 --version
+# ou, se python3 nao existir:
+python --version
+# no Windows:
+py -3 --version
+```
+
+Use apenas a opcao disponivel no seu ambiente. Se `python` nao for encontrado ou mostrar Python 2, use `python3` (no seu Mac) ou instale/configure Python 3. Os comandos abaixo usam `python3`; substitua esse prefixo por `python` ou `py -3` quando esse for o nome do Python 3 no seu sistema.
 
 ```sh
 # Executar os testes automatizados
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 
 # Gerar 10 formulas e executar o protocolo experimental
-python harness.py
+python3 harness.py
 
 # Escolher quantidade (minimo 10) e semente
-python harness.py --count 20 --seed 7
+python3 harness.py --count 20 --seed 7
 ```
 
 O harness usa um solver exato de 3-SAT por enumeracao de atribuicoes e um solver exato de Hitting Set por busca com ramificacao. Ambos sao oraculos simples para os tamanhos pequenos gerados nos testes; nao sao destinados a instancias grandes, pois os problemas sao NP-completos. A geracao alterna formulas satisfativeis (com atribuicao plantada) e insatisfativeis (com as oito combinacoes de sinais sobre tres variaveis), tornando os dois resultados parte da validacao. A semente padrao garante execucoes reproduziveis.
@@ -70,7 +80,7 @@ Os testes que leem arquivos criam seus dados em um diretorio temporario do siste
 
 ```sh
 mkdir -p "$HOME/tmp"
-TMPDIR="$HOME/tmp" python -m unittest discover -s tests -v
+TMPDIR="$HOME/tmp" python3 -m unittest discover -s tests -v
 ```
 
 ## API principal
